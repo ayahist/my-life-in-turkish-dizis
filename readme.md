@@ -8,10 +8,6 @@ the project looks at my own viewing history through status, ratings, percent wat
 
 python · html · css · javascript · d3.js
 
-## live project
-
-[view the project here]
-
 ## about the data
 
 the dataset is based on my own viewing history and memory, so some episode counts and viewing-time estimates are approximate.
