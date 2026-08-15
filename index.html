@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>my life in turkish dizis</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  />
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="styles.css"
+  />
+</head>
+
+<body>
+
+  <main>
+
+    <section class="hero">
+
+      <p class="kicker">
+        a completely necessary personal data investigation
+      </p>
+
+      <h1>
+        my life in <em>turkish dizis.</em>
+      </h1>
+
+      <p class="hero-copy">
+        i tracked every turkish series i can remember watching —
+        the ones i loved, the ones i abandoned, and the ones i somehow
+        watched for 100+ hours despite not even liking them.
+      </p>
+
+      <a
+        class="scroll-cue"
+        href="#dizi-story"
+      >
+        scroll ↓
+      </a>
+
+    </section>
+
+
+    <section
+      id="dizi-story"
+      class="dizi-story"
+    >
+
+      <div class="story-chart-wrap">
+
+        <div class="story-chart">
+
+          <svg
+            id="story-viz"
+            role="img"
+            aria-label="animated visualization of my turkish television viewing history"
+          ></svg>
+
+          <div
+            id="story-tooltip"
+            class="tooltip"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="story-copy">
+
+        <article
+          class="story-step active"
+          data-state="archive"
+        >
+
+          <p class="section-number">
+            01 · the archive
+          </p>
+
+          <h2>
+            seventy-nine shows.
+          </h2>
+
+          <p>
+            one dot for every turkish series i can remember watching.
+            <strong>this is the whole archive.</strong> <p class="methodology-tech"> *this is not literally every turkish show i have ever seen. a few childhood-era shows i only vaguely remember — gümüş, ıhlamurlar altında, gönülçelen, and others — did not make it.
+        </p>
+          </p>
+
+        </article>
+
+
+        <article
+          class="story-step"
+          data-state="status"
+        >
+
+          <p class="section-number">
+            02 · what happened to them?
+          </p>
+
+          <h2>
+            not all seventy-nine made it.
+          </h2>
+
+          <p>
+            some i finished. some i'm still watching.
+            <strong>thirty-three were abandoned.</strong>
+          </p>
+
+        </article>
+
+
+        <article
+          class="story-step"
+          data-state="scatter"
+        >
+
+          <p class="section-number">
+            03 · commitment vs. taste
+          </p>
+
+          <h2>
+            did i actually stop watching shows i didn't like?
+          </h2>
+
+          <p>
+            mostly. here, <strong>rating moves vertically</strong> and
+            <strong>percent watched moves horizontally.</strong>
+            bigger circles mean more hours of my life.
+          </p>
+
+        </article>
+
+
+        <article
+          class="story-step"
+          data-state="questionable"
+        >
+
+          <p class="section-number">
+            04 · questionable commitments
+          </p>
+
+          <h2>
+            i did not always respect my own ratings.
+          </h2>
+
+          <p>
+            the worst decisions live in the bottom-right:
+            <strong>low rating, high commitment.</strong>
+          </p>
+
+        </article>
+
+
+        <article
+          class="story-step"
+          data-state="favorites"
+        >
+
+          <p class="section-number">
+            05 · the untouchables
+          </p>
+
+          <h2>
+            only five shows get a 10/10.
+          </h2>
+
+          <p>
+            after seventy-nine shows,
+            <strong>these five survived every complaint.</strong>
+          </p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <section
+      class="notes-section"
+      id="notes-section"
+    >
+
+      <div class="section-heading">
+
+        <p class="section-number">
+          06 · apparently, i have patterns
+        </p>
+
+        <h2>
+          what do i actually say about these shows?
+        </h2>
+
+        <p>
+          my notes are messy, personal and very opinionated — but a few themes <strong>keep finding their way back in.</strong>
+        </p>
+
+      </div>
+
+
+      <div class="notes-viz-wrap">
+
+        <svg
+          id="notes-viz"
+          role="img"
+          aria-label="shows grouped by recurring themes in my notes"
+        ></svg>
+
+        <div
+          id="notes-tooltip"
+          class="tooltip notes-tooltip"
+        ></div>
+
+      </div>
+
+    </section>
+    <section class="finale">
+
+      <div class="finale-inner">
+
+        <div class="final-number-wrap">
+
+          <svg
+            id="final-number-viz"
+            role="img"
+            aria-label="estimated days of viewing time drawn using the shows in my dataset"
+          ></svg>
+
+          <div
+            id="final-tooltip"
+            class="tooltip"
+          ></div>
+
+        </div>
+
+        <p class="final-number-accessible">
+          <span id="final-days">171.8</span> days
+        </p>
+
+        <h2>
+          days of my life.
+        </h2>
+
+        <p class="final-note">
+          estimated, obviously. turkish episodes are long,
+          my memory is imperfect, and several progress counts
+          are approximations.
+          <strong>still: the number is concerning.</strong>
+        </p>
+
+        <p class="final-hint">
+          each dot is one show · hover or tap to investigate
+        </p>
+
+      </div>
+
+    </section>
+
+<section class="methodology">
+
+      <div class="methodology-inner">
+
+        <p class="section-number">
+          methodology
+        </p>
+
+        <h2>
+          how i counted all of this.
+        </h2>
+
+        <p>
+          this dataset is based on my own viewing history. i listed every turkish
+          series i could remember watching, then recorded how many episodes i watched,
+          whether i finished or abandoned it, my rating, whether i rewatched it,
+          and any notes i remembered about the experience.
+        </p>
+
+        <p>
+          where i remembered an exact episode count, i used it. where i only remembered
+          watching something like <strong>“half,” “most,” or “almost all”</strong>,
+          i converted those descriptions into approximate percentages.
+        </p>
+
+        <p>
+          my estimates use
+          <strong>25%</strong> for “some” or “a few episodes,”
+          <strong>45%</strong> for “almost halfway,”
+          <strong>50%</strong> for “halfway,”
+          <strong>60%</strong> for “a good amount,”
+          <strong>80%</strong> for “most,” and
+          <strong>90%</strong> for “almost all.”
+        </p>
+
+        <p>
+          estimated viewing time is calculated from episodes watched × approximate
+          episode runtime. turkish television episodes can be very long, runtimes vary,
+          and memory is imperfect, so the final number should be read as
+          <strong>an estimate rather than an audit of my life choices.</strong>
+        </p>
+
+        <p class="methodology-tech">
+          data collected & analyzed with python / interactive visualization built with javascript & d3.js.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="script.js"></script>
+
+</body>
+
+</html>
