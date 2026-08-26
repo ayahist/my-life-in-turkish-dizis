@@ -1,5 +1,5 @@
 :root {
-  --background: #12161A;
+  --background: #0c0f12;
   --ink: #ede8df;
 
   --coral: #d9573d;
@@ -183,7 +183,7 @@ strong {
 }
 
 .story-step {
-  min-height: 52vh;
+  min-height: 46vh;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -231,65 +231,89 @@ strong {
 
 .cluster-title {
   font-family: "Lora", serif;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
   text-anchor: middle;
 }
 
-
 .cluster-count {
   font-family: "Lora", serif;
-  font-size: 10.5px;
+  font-size: 9px;
   text-anchor: middle;
   fill: var(--quiet);
 }
 
-
 .chart-axis text {
   font-family: "Lora", serif;
-  font-size: 11px;
+  font-size: 9px;
   fill: var(--quiet);
 }
-
 
 .chart-axis path,
 .chart-axis line {
   stroke: var(--line);
 }
 
-
 .axis-title {
   font-family: "Lora", serif;
-  font-size: 11px;
+  font-size: 9px;
   fill: var(--quiet);
 }
-
 
 .story-node {
   cursor: pointer;
 }
 
+.story-node,
+.note-node {
+  stroke: transparent;
+  stroke-width: 14px;
+  paint-order: stroke fill;
+  pointer-events: all;
+}
 
 .question-label {
   font-family: "Lora", serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   fill: var(--coral);
   pointer-events: none;
 }
 
-
 .question-detail {
   font-family: "Lora", serif;
-  font-size: 10px;
+  font-size: 8px;
   fill: var(--muted);
   pointer-events: none;
 }
 
 
+.question-leader {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 0.9;
+  stroke-opacity: 0.55;
+  pointer-events: none;
+}
+
+.question-stack-label {
+  font-family: "Lora", serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--coral);
+  pointer-events: none;
+}
+
+.question-stack-detail {
+  font-family: "Lora", serif;
+  font-size: 9px;
+  fill: var(--muted);
+  pointer-events: none;
+}
+
 .favorite-label {
   font-family: "Lora", serif;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   fill: var(--ink);
   text-anchor: middle;
@@ -297,12 +321,12 @@ strong {
 }
 
 
+
 .story-legend {
   font-family: "Lora", serif;
-  font-size: 10.5px;
+  font-size: 9px;
   fill: var(--muted);
 }
-
 
 .story-legend-line {
   stroke-width: 3;
@@ -459,112 +483,68 @@ strong {
 ========================================================= */
 
 .finale {
+  min-height: 82vh;
   display: flex;
   align-items: center;
   justify-content: center;
-
-  /* no forced giant viewport */
-  min-height: auto;
-
-  padding:
-    6rem
-    24px
-    5rem;
+  padding: 5rem 24px 4.5rem;
 }
-
 
 .finale-inner {
   width: min(760px, 100%);
   text-align: center;
 }
 
-
 .final-number-wrap {
   position: relative;
-
   width: 100%;
-  height: 190px;
-
-  margin:
-    0
-    auto
-    0.35rem;
+  height: 215px;
+  margin: 0 auto 0.5rem;
 }
-
 
 #final-number-viz {
   display: block;
-
   width: 100%;
   height: 100%;
 }
 
-
 .final-number-accessible {
   position: absolute;
-
   width: 1px;
   height: 1px;
-
   overflow: hidden;
-
   clip: rect(0 0 0 0);
-
   white-space: nowrap;
 }
 
-
 .final-show-dot {
-  cursor: pointer;
+  cursor: default;
+  pointer-events: none;
 }
 
-
 .finale h2 {
-  margin:
-    0.55rem
-    0
-    0;
-
+  margin: 0.8rem 0 0;
   color: var(--ink);
-
   font-family: "Lora", serif;
-
-  font-size:
-    clamp(
-      2.5rem,
-      5vw,
-      3.9rem
-    );
-
+  font-size: clamp(2.5rem, 5vw, 3.9rem);
   font-weight: 700;
-
   line-height: 1;
 }
 
-
 .final-note {
   max-width: 540px;
-
-  margin:
-    1.25rem
-    auto
-    0;
-
+  margin: 1.45rem auto 0;
   color: var(--ink);
-
   font-size: 0.92rem;
-
   line-height: 1.65;
 }
 
-
 .final-hint {
-  margin-top: 1.15rem;
-
+  margin-top: 1.3rem;
   color: var(--quiet);
-
   font-size: 0.7rem;
 }
+
 
 /* =========================================================
    responsive
@@ -606,7 +586,7 @@ strong {
   }
 
   .story-step {
-    min-height: 48vh;
+    min-height: 44vh;
     padding-top: 1.7rem;
   }
 

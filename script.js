@@ -15,7 +15,7 @@ d3.json("data/shows.json")
 
     const colors = {
       ink: "#EDE8DF",
-      background: "#12161A",
+      background: "#0C0F12",
       coral: "#D9573D",
       teal: "#3FA89B",
       mustard: "#E0A63C",
@@ -163,15 +163,12 @@ d3.json("data/shows.json")
 
       return `
         <strong>${d.show}</strong>
-
         ${d.rating}/10
         ·
         ${Math.round(
           percentValue(d) * 100
         )}% watched
-
         <br>
-
         ~${Math.round(
           d.hoursWatched
         )} hours
@@ -273,7 +270,6 @@ d3.json("data/shows.json")
       `0 0 ${width} ${height}`
     );
 
-
     const margin = {
       top: 38,
       right: 44,
@@ -333,7 +329,6 @@ d3.json("data/shows.json")
       storySvg
         .append("g");
 
-
     const axisLayer =
       storySvg
         .append("g")
@@ -342,16 +337,13 @@ d3.json("data/shows.json")
           0
         );
 
-
     const labelLayer =
       storySvg
         .append("g");
 
-
     const nodeLayer =
       storySvg
         .append("g");
-
 
     const annotationLayer =
       storySvg
@@ -367,13 +359,11 @@ d3.json("data/shows.json")
         ? 10
         : 12;
 
-
     const archiveRows =
       Math.ceil(
         nodes.length /
         archiveColumns
       );
-
 
     const spacing =
       Math.min(
@@ -386,13 +376,11 @@ d3.json("data/shows.json")
         archiveColumns
       );
 
-
     const gridWidth =
       (
         archiveColumns - 1
       ) *
       spacing;
-
 
     const gridHeight =
       (
@@ -400,11 +388,9 @@ d3.json("data/shows.json")
       ) *
       spacing;
 
-
     const archiveStartX =
       width / 2 -
       gridWidth / 2;
-
 
     const archiveStartY =
       height / 2 -
@@ -421,7 +407,6 @@ d3.json("data/shows.json")
             archiveColumns
           ) *
           spacing;
-
 
         d.archiveY =
           archiveStartY +
@@ -643,7 +628,6 @@ d3.json("data/shows.json")
 
 
     circles
-
       .on(
         "mouseenter",
         function(
@@ -675,7 +659,6 @@ d3.json("data/shows.json")
         }
       )
 
-
       .on(
         "mousemove",
         function(event) {
@@ -691,7 +674,6 @@ d3.json("data/shows.json")
           );
         }
       )
-
 
       .on(
         "mouseleave",
@@ -710,7 +692,6 @@ d3.json("data/shows.json")
             );
         }
       )
-
 
       .on(
         "click",
@@ -993,7 +974,6 @@ d3.json("data/shows.json")
           d => d.label
         );
     }
-
         /* =====================================================
        state 1 — archive
     ===================================================== */
@@ -1011,6 +991,7 @@ d3.json("data/shows.json")
       clearAnnotations();
       removeQuestionZone();
       hideAxes();
+
 
       circles
         .interrupt()
@@ -1407,15 +1388,15 @@ d3.json("data/shows.json")
         )
         .attr(
           "fill",
-          colors.coral
+          colors.mustard
         )
         .attr(
           "fill-opacity",
-          0.08
+          0.035
         )
         .attr(
           "stroke",
-          colors.coral
+          colors.mustard
         )
         .attr(
           "stroke-opacity",
@@ -1427,15 +1408,15 @@ d3.json("data/shows.json")
         .append("text")
         .attr(
           "x",
-          zoneX + 8
+          zoneX + 6
         )
         .attr(
           "y",
-          zoneY + 15
+          zoneY - 8
         )
         .attr(
           "fill",
-          colors.coral
+          colors.mustard
         )
         .style(
           "font-family",
@@ -1518,113 +1499,112 @@ d3.json("data/shows.json")
         );
 
 
-      questionable
-        .slice(
-          0,
-          width < 600
-            ? 2
-            : 4
-        )
-        .forEach(
-          (
-            d,
-            i
-          ) => {
+      /*
+      one clean annotation instead of
+      trying to label several points at once.
+      */
 
-            const x =
-              xScale(
-                percentValue(d)
-              );
+      const example =
+        questionable.find(
+          d =>
+            d.show === "Yalı Çapkını"
+        ) ||
+        questionable[0];
 
 
-            const y =
-              yScale(
-                d.rating
-              );
+      if (example) {
+
+        const pointX =
+          xScale(
+            percentValue(example)
+          );
 
 
-            const left =
-              x >
-              width *
-              0.67;
+        const pointY =
+          yScale(
+            example.rating
+          );
 
 
-            const labelX =
-              left
-                ? x - 12
-                : x + 12;
+        const labelX =
+          Math.max(
+            margin.left + 125,
+            pointX - 105
+          );
 
 
-            const anchor =
-              left
-                ? "end"
-                : "start";
+        const labelY =
+          Math.max(
+            margin.top + 42,
+            pointY - 34
+          );
 
 
-            const offset =
-              i % 2 === 0
-                ? -10
-                : 16;
+        annotationLayer
+          .append("path")
+          .attr(
+            "class",
+            "question-leader"
+          )
+          .attr(
+            "d",
+            `
+              M ${labelX + 8} ${labelY + 3}
+              L ${pointX - 12} ${labelY + 3}
+              L ${pointX - 4} ${pointY - 2}
+            `
+          );
 
 
-            annotationLayer
-              .append("text")
-              .attr(
-                "class",
-                "question-label"
-              )
-              .attr(
-                "x",
-                labelX
-              )
-              .attr(
-                "y",
-                y + offset
-              )
-              .attr(
-                "text-anchor",
-                anchor
-              )
-              .text(
-                d.show
-              );
+        annotationLayer
+          .append("text")
+          .attr(
+            "class",
+            "question-stack-label"
+          )
+          .attr(
+            "x",
+            labelX
+          )
+          .attr(
+            "y",
+            labelY
+          )
+          .attr(
+            "text-anchor",
+            "end"
+          )
+          .text(
+            example.show
+          );
 
 
-            if (
-              width >= 600
-            ) {
-
-              annotationLayer
-                .append("text")
-                .attr(
-                  "class",
-                  "question-detail"
-                )
-                .attr(
-                  "x",
-                  labelX
-                )
-                .attr(
-                  "y",
-                  y +
-                  offset +
-                  12
-                )
-                .attr(
-                  "text-anchor",
-                  anchor
-                )
-                .text(
-                  `${d.rating}/10 · ${Math.round(
-                    percentValue(d) *
-                    100
-                  )}% · ~${Math.round(
-                    d.hoursWatched
-                  )}h`
-                );
-            }
-          }
-        );
+        annotationLayer
+          .append("text")
+          .attr(
+            "class",
+            "question-stack-detail"
+          )
+          .attr(
+            "x",
+            labelX
+          )
+          .attr(
+            "y",
+            labelY + 13
+          )
+          .attr(
+            "text-anchor",
+            "end"
+          )
+          .text(
+            `${example.rating}/10 · ${Math.round(
+              percentValue(example) * 100
+            )}% · ~${Math.round(
+              example.hoursWatched
+            )}h`
+          );
+      }
     }
 
 
@@ -1840,7 +1820,7 @@ d3.json("data/shows.json")
 
 
     /* =====================================================
-       scroll observer
+       scroll sync
     ===================================================== */
 
     function setStoryState(
@@ -1895,67 +1875,125 @@ d3.json("data/shows.json")
 
 
     const storySteps =
-      document.querySelectorAll(
-        ".story-step"
-      );
-
-
-    const storyObserver =
-      new IntersectionObserver(
-        entries => {
-
-          entries.forEach(
-            entry => {
-
-              if (
-                !entry.isIntersecting
-              ) {
-                return;
-              }
-
-
-              storySteps.forEach(
-                step =>
-                  step.classList.remove(
-                    "active"
-                  )
-              );
-
-
-              entry.target
-                .classList
-                .add(
-                  "active"
-                );
-
-
-              setStoryState(
-                entry.target
-                  .dataset
-                  .state
-              );
-            }
-          );
-        },
-
-        {
-          rootMargin:
-            "-22% 0px -55% 0px",
-
-          threshold: 0
-        }
-      );
-
-
-    storySteps.forEach(
-      step =>
-        storyObserver.observe(
-          step
+      Array.from(
+        document.querySelectorAll(
+          ".story-step"
         )
+      );
+
+
+    let activeStoryState =
+      null;
+
+
+    let storyTicking =
+      false;
+
+
+    function syncStoryToScroll() {
+
+      const triggerY =
+        storyWrap.clientHeight +
+        (
+          width < 600
+            ? 54
+            : 74
+        );
+
+
+      let activeStep =
+        storySteps[0];
+
+
+      for (
+        const step
+        of storySteps
+      ) {
+
+        const rect =
+          step.getBoundingClientRect();
+
+
+        if (
+          rect.top <= triggerY
+        ) {
+          activeStep =
+            step;
+        }
+      }
+
+
+      const nextState =
+        activeStep.dataset.state;
+
+
+      storySteps.forEach(
+        step =>
+          step.classList.toggle(
+            "active",
+            step === activeStep
+          )
+      );
+
+
+      if (
+        nextState !==
+        activeStoryState
+      ) {
+
+        activeStoryState =
+          nextState;
+
+
+        setStoryState(
+          nextState
+        );
+      }
+
+
+      storyTicking =
+        false;
+    }
+
+
+    function requestStorySync() {
+
+      if (
+        storyTicking
+      ) {
+        return;
+      }
+
+
+      storyTicking =
+        true;
+
+
+      requestAnimationFrame(
+        syncStoryToScroll
+      );
+    }
+
+
+    window.addEventListener(
+      "scroll",
+      requestStorySync,
+      {
+        passive: true
+      }
+    );
+
+
+    window.addEventListener(
+      "resize",
+      requestStorySync
     );
 
 
     archiveState(true);
+
+
+    requestStorySync();
 
         /* =====================================================
        notes themes
@@ -1964,11 +2002,9 @@ d3.json("data/shows.json")
     const themes = [
 
       {
-        key:
-          "cast",
+        key: "cast",
 
-        label:
-          "cast change",
+        label: "cast change",
 
         words: [
           "replaced",
@@ -1982,11 +2018,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "actor",
+        key: "actor",
 
-        label:
-          "actor attachment",
+        label: "actor attachment",
 
         words: [
           "actor",
@@ -2006,11 +2040,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "family",
+        key: "family",
 
-        label:
-          "family viewing",
+        label: "family viewing",
 
         words: [
           "family",
@@ -2021,11 +2053,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "plot",
+        key: "plot",
 
-        label:
-          "plot went downhill",
+        label: "plot went downhill",
 
         words: [
           "plot",
@@ -2040,11 +2070,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "bored",
+        key: "bored",
 
-        label:
-          "lost interest",
+        label: "lost interest",
 
         words: [
           "bored",
@@ -2057,11 +2085,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "toxic",
+        key: "toxic",
 
-        label:
-          "too toxic",
+        label: "too toxic",
 
         words: [
           "toxic",
@@ -2071,11 +2097,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "chemistry",
+        key: "chemistry",
 
-        label:
-          "chemistry matters",
+        label: "chemistry matters",
 
         words: [
           "chemistry"
@@ -2084,11 +2108,9 @@ d3.json("data/shows.json")
 
 
       {
-        key:
-          "craft",
+        key: "craft",
 
-        label:
-          "writing + direction",
+        label: "writing + direction",
 
         words: [
           "direction",
@@ -2113,7 +2135,9 @@ d3.json("data/shows.json")
 
     function getTheme(d) {
 
-      if (d.wasRewatched) {
+      if (
+        d.wasRewatched
+      ) {
         return "rewatch";
       }
 
@@ -2180,11 +2204,8 @@ d3.json("data/shows.json")
     themeLookup.set(
       "rewatch",
       {
-        key:
-          "rewatch",
-
-        label:
-          "rewatch material"
+        key: "rewatch",
+        label: "rewatch material"
       }
     );
 
@@ -2192,11 +2213,8 @@ d3.json("data/shows.json")
     themeLookup.set(
       "other",
       {
-        key:
-          "other",
-
-        label:
-          "everything else"
+        key: "other",
+        label: "everything else"
       }
     );
 
@@ -2602,7 +2620,6 @@ d3.json("data/shows.json")
 
 
     themeGroups
-
       .on(
         "mouseenter",
         function(
@@ -2632,7 +2649,6 @@ d3.json("data/shows.json")
         }
       )
 
-
       .on(
         "mouseleave",
         function() {
@@ -2653,7 +2669,6 @@ d3.json("data/shows.json")
 
 
     noteCircles
-
       .on(
         "mouseenter",
         function(
@@ -2682,7 +2697,6 @@ d3.json("data/shows.json")
         }
       )
 
-
       .on(
         "mousemove",
         function(event) {
@@ -2694,7 +2708,6 @@ d3.json("data/shows.json")
           );
         }
       )
-
 
       .on(
         "mouseleave",
@@ -2758,12 +2771,6 @@ d3.json("data/shows.json")
     const finalSvg =
       d3.select(
         "#final-number-viz"
-      );
-
-
-    const finalTooltip =
-      d3.select(
-        "#final-tooltip"
       );
 
 
@@ -2974,7 +2981,8 @@ d3.json("data/shows.json")
       2;
 
 
-    const strokes = [];
+    const strokes =
+      [];
 
 
     characters.forEach(
@@ -2985,7 +2993,8 @@ d3.json("data/shows.json")
         ) {
 
           strokes.push({
-            type: "dot",
+            type:
+              "dot",
 
             x:
               cursorX +
@@ -3136,6 +3145,7 @@ d3.json("data/shows.json")
         counts[index] +=
           1;
 
+
         countDiff -=
           1;
 
@@ -3145,6 +3155,7 @@ d3.json("data/shows.json")
 
         counts[index] -=
           1;
+
 
         countDiff +=
           1;
@@ -3282,44 +3293,10 @@ d3.json("data/shows.json")
       );
 
 
-    function finalColor(d) {
-
-      if (
-        d.rating === 10
-      ) {
-        return colors.coral;
-      }
-
-
-      if (
-        d.cleanStatus ===
-        "watching"
-      ) {
-        return colors.mustard;
-      }
-
-
-      if (
-        d.rating >= 8
-      ) {
-        return colors.teal;
-      }
-
-
-      return colors.ink;
-    }
-
-
     const finalRadius =
       finalWidth < 600
         ? 3.8
         : 5.2;
-
-
-    const finalHoverRadius =
-      finalWidth < 600
-        ? 6.2
-        : 7.8;
 
 
     const finalDots =
@@ -3338,6 +3315,10 @@ d3.json("data/shows.json")
         .attr(
           "class",
           "final-show-dot"
+        )
+        .style(
+          "pointer-events",
+          "none"
         )
         .attr(
           "cx",
@@ -3436,241 +3417,6 @@ d3.json("data/shows.json")
       )
     );
 
-
-    let lockedFinalShow =
-      null;
-
-
-    finalDots
-
-      .on(
-        "mouseenter",
-        function(
-          event,
-          d
-        ) {
-
-          if (
-            lockedFinalShow
-          ) {
-            return;
-          }
-
-
-          d3.select(this)
-            .raise()
-            .transition()
-            .duration(
-              100
-            )
-            .attr(
-              "r",
-              finalHoverRadius
-            )
-            .attr(
-              "fill",
-              finalColor(d)
-            );
-
-
-          finalTooltip
-            .style(
-              "opacity",
-              1
-            )
-            .html(
-              tooltipHTML(d)
-            );
-        }
-      )
-
-
-      .on(
-        "mousemove",
-        function(event) {
-
-          if (
-            lockedFinalShow
-          ) {
-            return;
-          }
-
-
-          moveTooltip(
-            event,
-            finalWrap,
-            finalTooltip
-          );
-        }
-      )
-
-
-      .on(
-        "mouseleave",
-        function() {
-
-          if (
-            lockedFinalShow
-          ) {
-            return;
-          }
-
-
-          d3.select(this)
-            .transition()
-            .duration(
-              100
-            )
-            .attr(
-              "r",
-              finalRadius
-            )
-            .attr(
-              "fill",
-              colors.ink
-            );
-
-
-          finalTooltip
-            .style(
-              "opacity",
-              0
-            );
-        }
-      )
-
-
-      .on(
-        "click",
-        function(
-          event,
-          d
-        ) {
-
-          event.stopPropagation();
-
-
-          if (
-            lockedFinalShow ===
-            d.show
-          ) {
-
-            lockedFinalShow =
-              null;
-
-
-            finalTooltip
-              .style(
-                "opacity",
-                0
-              );
-
-
-            finalDots
-              .transition()
-              .duration(
-                100
-              )
-              .attr(
-                "r",
-                finalRadius
-              )
-              .attr(
-                "fill",
-                colors.ink
-              );
-
-
-            return;
-          }
-
-
-          lockedFinalShow =
-            d.show;
-
-
-          finalDots
-            .transition()
-            .duration(
-              100
-            )
-            .attr(
-              "r",
-              finalRadius
-            )
-            .attr(
-              "fill",
-              colors.ink
-            );
-
-
-          d3.select(this)
-            .raise()
-            .transition()
-            .duration(
-              100
-            )
-            .attr(
-              "r",
-              finalHoverRadius
-            )
-            .attr(
-              "fill",
-              finalColor(d)
-            );
-
-
-          finalTooltip
-            .style(
-              "opacity",
-              1
-            )
-            .html(
-              tooltipHTML(d)
-            );
-
-
-          moveTooltip(
-            event,
-            finalWrap,
-            finalTooltip
-          );
-        }
-      );
-
-
-    finalSvg
-      .on(
-        "click",
-        function() {
-
-          lockedFinalShow =
-            null;
-
-
-          finalTooltip
-            .style(
-              "opacity",
-              0
-            );
-
-
-          finalDots
-            .transition()
-            .duration(
-              100
-            )
-            .attr(
-              "r",
-              finalRadius
-            )
-            .attr(
-              "fill",
-              colors.ink
-            );
-        }
-      );
-
   })
 
 
@@ -3682,4 +3428,5 @@ d3.json("data/shows.json")
         error
       );
 
-  });
+    }
+  );
