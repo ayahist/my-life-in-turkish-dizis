@@ -142,6 +142,13 @@ strong {
   line-height: 1.68;
 }
 
+.chart-hint {
+  margin: 0.7rem 0 0;
+  color: var(--quiet);
+  font-family: "Lora", serif;
+  font-size: 0.70rem;
+  line-height: 1.4;
+}
 
 /* =========================================================
    continuous d3 story
@@ -642,3 +649,4 @@ strong {
     width: min(220px, calc(100vw - 30px));
   }
 }
+
